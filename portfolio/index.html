@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio website</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+ 
+   <header class="header">
+    <a href="#" class="logo"><span>Saidi Hamisi</span></a>
+    <ul class="nav-links">
+        <li >
+            <a href="#about">About</a>
+        </li>
+        <li >
+            <a href="#experience">Experience</a>
+        </li>
+        <li >
+            <a href="#projects">projects</a>
+        </li>
+        <li >
+            <a href="#contact">Contact</a>
+        </li>
+    </ul>
+
+    <i class="fa-solid fa-bars" id="menu-icon"></i>
+
+    <a class="visit-btn" href="https://github.com/crypt000000">Visit Github</a>
+   </header>
+   <section id="about" class="about">
+    <div class="about-container">
+        <img src="image.jpg" alt="">
+        <div class="info-box">
+            <div class="text">
+                <h1>Hi, I'm</h1>
+                <h1>Saidi Hamisi</h1>
+                <span>Aspiring Software Engineer</span>
+            </div>
+
+           <div class="btn-group">
+            <a class="btn" href="Saidi_Hamisi_CV.docx" download>Download CV</a>
+             <button class="btn" id="contact-button" type="button">Contact</button>
+           </div>
+
+
+           <div class="socials">
+            <a href="https://github.com/crypt000000">
+                <i class="fa-brands fa-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/kibangula-mkyombwe-2a9080443">
+                <i class="fa-brands fa-linkedin"></i>
+            </a>
+           </div>
+
+        </div>
+    </div>
+   </section>
+   <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-dialog-title">
+    <h2 id="contact-dialog-title">Contact Me</h2>
+    <p>Email: <a href="mailto:ggking801@gmail.com">ggking801@gmail.com</a></p>
+    <p>Phone: <a href="tel:9192925083">9192925083</a></p>
+    <button class="btn" id="contact-dialog-close" type="button">Close</button>
+   </dialog>
+   <section id="experience" class="experience">
+
+    <h2 class="section-title">Experience</h2>
+
+    <div class="experience-info">
+
+        <div class="grid"></div>
+              <div class="div grid-card">
+                <i class="fa-solid fa-code"></i>
+                 <span>Aspiring software engineer</span>
+                 <h3>Self-taught</h3>
+                 <p>Python, C & C++  Practicing problem solving on LeetCode and deploying projects on Replit.</p>
+
+            </div>
+
+            <div class="grid"></div>
+              <div class="div grid-card">
+            <i class="fa-solid fa-tractor"></i>
+                 <span>Brookswood Farm</span>
+                 <h3>1 year</h3>
+                 <p> My Time at Brookwood Farms
+
+From 2025 to 2026, I worked at Brookwood Farms in Siler City, North Carolina, a family-owned maker of real pit-cooked barbecue. As a pit assistant, I cleaned, deboned, and picked meat straight from the pits, keeping my station sanitary while the line kept moving.
+
+The job taught me reliability, attention to detail, and how to work as part of a team in a fast-paced, hands-on environment. These are the same habits I bring to my programming projects and my goals in software engineering</p>
+
+            </div>
+        </div>
+        
+    </div>
+   </section>
+
+   <div id="container">
+    <section id="projects" class="projects">
+
+    <h2 class="section-title">Recents Projects</h2>
+
+    <div class="projects-grid">
+
+        <div class="projects-card">
+            <img src="beatsofrage.gif" alt="">
+            <h3>Side-Scrolling Fighter Game</h3>
+            <p>I used Beats of Rage to learn how to code! Modding the open-source beat-'em-up engine taught me the fundamentals of game logic, scripting, and asset management. Adjusting character animations, hitboxes, and enemy AI gave me hands-on experience with how code translates directly into interactive gameplay, sparking my passion for programming.</p>
+            <div class="btn-group">
+                <div class="btn">Live Demo</div>
+                <a class="btn" href="https://github.com/trashboy09/openbor-tools" target="_blank" rel="noopener">Github Repo</a>
+            </div>
+        </div>
+  
+
+     <div class="projects-card">
+            <img src="Screenshot from 2026-12-08 09-44-05.png" alt="">
+            <h3>JobHub</h3>
+            <p>A vibecoded app (built with AI assistance): searches job feeds, tracks applications and autofills forms from a saved profile.</p>
+            <div class="btn-group">
+                <a class="btn" href="https://lostmyaccount0.github.io/jobhub/" target="_blank" rel="noopener">Live Demo</a>
+                <a class="btn" href="https://github.com/lostmyaccount0/jobhub" target="_blank" rel="noopener">Github Repo</a>
+            </div>
+        </div>
+ 
+
+    <div class="projects-card">
+            <img src="image.jpg" alt="">
+            <h3>Project z</h3>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Amet, omnis!</p>
+            <div class="btn-group">
+                <div class="btn">Live Demo</div>
+                <div class="btn">Github Repo</div>
+            </div>
+        </div>
+    </div>
+       
+    <section class="contact" id="contact">
+    <div class="input-box">
+
+        <h2 class="section-title">Contact Me</h2>
+
+        <div class="input">
+            <div class="input">
+                <input type="text" placeholder="example@email.com">
+                <i class="fa-solid fa-envelope"></i>
+            </div>
+
+            <button class="btn submit-btn" type="button">Submit</button>
+        </div>
+    </div>
+   </section>
+
+   </div>
+   <footer>
+
+    <ul>
+        <li>
+            <a href="#about">About</a>
+        </li>
+    
+     <li>
+            <a href="#experience">Experience</a>
+        </li>
+         <li>
+            <a href="#projects">projects</a>
+        </li>
+         <li>
+            <a href="#contact">Contact</a>
+        </li>
+     </ul>
+
+     <p class="copyright">all right revserved Saidi hamisi</p>
+   </footer>
+         
+
+    <script src="script.js"></script>
+</body>
+</html>
