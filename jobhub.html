@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JobHub | Job Finder &amp; Autofill</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1a1a;--purple:#7c5cff;--line:#1a1a1a;--muted:#666}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Poppins",sans-serif;color:var(--ink);min-height:100vh;background:linear-gradient(180deg,#6ee7d0 0%,#38bdf8 55%,#2f8cff 100%) fixed;padding:20px 14px 48px}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto}
+nav.pill{position:sticky;top:12px;z-index:10;max-width:520px;margin:0 auto 20px;background:#2b2b2b;border-radius:999px;padding:8px;display:flex;gap:4px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+nav.pill button{flex:1;border:0;background:transparent;color:#fff;font:500 14px "Poppins",sans-serif;padding:10px 8px;border-radius:999px;cursor:pointer}
+nav.pill button.on{background:#fff;color:var(--ink)}
+.panel{background:#fff;border-radius:24px;padding:26px 24px;box-shadow:0 10px 30px rgba(0,0,0,.12);margin-bottom:18px}
+h1{text-align:center;color:#fff;font-size:28px;margin-bottom:14px;text-shadow:0 2px 8px rgba(0,0,0,.15)}
+h2{font-size:22px;margin-bottom:6px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:16px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+label{font-size:12px;font-weight:500;display:block;margin:0 0 4px 8px}
+input,select,textarea{width:100%;font:inherit;font-size:14px;padding:11px 16px;border:1.5px solid var(--line);border-radius:20px;background:#fff}
+textarea{border-radius:20px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--purple);outline-offset:2px}
+.btn{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:9px 20px;font:500 13px "Poppins",sans-serif;background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;transition:.2s}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.dark:hover{background:var(--purple);border-color:var(--purple)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.job{border:1.5px solid var(--line);border-radius:24px;padding:16px 20px;margin-bottom:12px}
+.job h3{font-size:16px;font-weight:600}
+.job .co{color:var(--purple);font-size:14px;font-weight:500}
+.job .meta{font-size:12px;color:var(--muted);margin:4px 0 10px}
+.chip{display:inline-block;font-size:11px;border:1px solid #bbb;border-radius:999px;padding:2px 10px;margin-right:4px}
+.status{font-size:13px;padding:8px 12px;border-radius:14px;background:#f1f1f1;margin-bottom:12px}
+.hidden{display:none}
+.steps{padding-left:20px;font-size:14px}
+.steps li{margin-bottom:8px}
+.bm{display:inline-block;background:var(--purple);color:#fff;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;cursor:grab}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+.copyrow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.copyrow span{flex:0 0 110px;font-size:12px;font-weight:500}
+.copyrow input{flex:1}
+.copyrow button{padding:7px 14px}
+select.st{width:auto;padding:6px 12px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>JobHub</h1>
+  <nav class="pill">
+    <button class="on" data-tab="jobs">Find Jobs</button>
+    <button data-tab="tracker">Tracker</button>
+    <button data-tab="profile">Autofill</button>
+  </nav>
+
+  <!-- FIND JOBS -->
+  <section id="tab-jobs">
+    <div class="panel">
+      <h2>Find jobs</h2>
+      <p class="sub">Pulls live listings from public job feeds and filters them. Results are not limited to North Carolina, so use the location box to narrow them.</p>
+      <div class="row">
+        <div><label>Keywords</label><input id="q" value="intern" placeholder="intern, python, software"></div>
+        <div><label>Location contains</label><input id="loc" placeholder="NC, Raleigh, Remote"></div>
+        <div><label>Source</label>
+          <select id="src"><option value="all">All sources</option><option value="arbeitnow">Arbeitnow</option><option value="remotive">Remotive (remote)</option></select>
+        </div>
+      </div>
+      <div class="btns">
+        <button class="btn dark" id="go">Search</button>
+        <button class="btn" id="clear">Clear results</button>
+      </div>
+      <div class="btns" id="boards"></div>
+      <p class="note">The buttons above open the big job boards with your search already filled in. They are links only; JobHub does not scrape those sites.</p>
+    </div>
+    <div id="status" class="status hidden"></div>
+    <div id="results"></div>
+  </section>
+
+  <!-- TRACKER -->
+  <section id="tab-tracker" class="hidden">
+    <div class="panel">
+      <h2>Application tracker</h2>
+      <p class="sub">Saved jobs live in this browser only. Add jobs from other places (Handshake, company sites, referrals) by hand.</p>
+      <div class="row">
+        <div><label>Job title</label><input id="m-title"></div>
+        <div><label>Company</label><input id="m-co"></div>
+        <div><label>Link</label><input id="m-url" placeholder="https://"></div>
+      </div>
+      <div class="btns"><button class="btn dark" id="m-add">Add to tracker</button></div>
+    </div>
+    <div id="tracked"></div>
+  </section>
+
+  <!-- AUTOFILL -->
+  <section id="tab-profile" class="hidden">
+    <div class="panel">
+      <h2>Your autofill profile</h2>
+      <p class="sub">Saved only in this browser (localStorage). Nothing is sent anywhere.</p>
+      <div class="row" id="fields"></div>
+      <div class="btns"><button class="btn dark" id="save">Save profile</button><span id="saved" class="note" style="align-self:center"></span></div>
+    </div>
+
+    <div class="panel">
+      <h2>Autofill any application</h2>
+      <p class="sub">A website can't type into another site's form, so the filler is a bookmarklet that runs on the job page you're viewing.</p>
+      <ol class="steps">
+        <li>Save your profile above.</li>
+        <li>Drag this button to your bookmarks bar: <a id="bm" class="bm" href="#">⚡ Fill application</a></li>
+        <li>Open any job application page and click that bookmark.</li>
+        <li>Review every field, upload your resume yourself, then submit.</li>
+      </ol>
+      <p class="note">It fills name, email, phone, location, links, school and similar text fields, skips fields that already have a value, and never submits. Resume uploads, CAPTCHAs, dropdowns and custom widgets still need you. If you change your profile, drag the bookmark again.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Copy &amp; paste</h2>
+      <p class="sub">For forms the bookmarklet can't handle.</p>
+      <div id="copylist"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const FIELDS=[
+ ['first','First name','Saidi'],['last','Last name','Hamisi'],['email','Email','ggking801@gmail.com'],
+ ['phone','Phone','(919) 292-5083'],['city','City','Siler City'],['state','State','NC'],['zip','ZIP code',''],
+ ['address','Street address',''],['linkedin','LinkedIn URL','https://www.linkedin.com/in/kibangula-mkyombwe-2a9080443'],
+ ['github','GitHub URL','https://github.com/crypt000000'],['website','Portfolio / website',''],
+ ['school','School','University of North Carolina at Greensboro'],['degree','Degree / major','Computer Science'],
+ ['company','Current employer','Brookswood Farms'],['title','Current job title','Pit Assistance']
+];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* tabs */
+$$('nav.pill button').forEach(b=>b.onclick=()=>{
+  $$('nav.pill button').forEach(x=>x.classList.toggle('on',x===b));
+  ['jobs','tracker','profile'].forEach(t=>$('#tab-'+t).classList.toggle('hidden',t!==b.dataset.tab));
+  if(b.dataset.tab==='tracker')renderTracker();
+});
+
+/* ---------- profile ---------- */
+function loadProfile(){const saved=store.get('jh_profile',null);const o={};FIELDS.forEach(([k,,d])=>o[k]=saved?(saved[k]??''):d);return o}
+function renderProfile(){
+  const p=loadProfile();
+  $('#fields').innerHTML=FIELDS.map(([k,l])=>`<div><label>${l}</label><input data-k="${k}" value="${esc(p[k])}"></div>`).join('');
+  renderCopy();buildBookmarklet();
+}
+function readProfile(){const o={};$$('#fields input').forEach(i=>o[i.dataset.k]=i.value.trim());return o}
+$('#save').onclick=()=>{store.set('jh_profile',readProfile());renderCopy();buildBookmarklet();$('#saved').textContent='Saved ✓';setTimeout(()=>$('#saved').textContent='',2000)};
+function renderCopy(){
+  const p=loadProfile();
+  const all={'Full name':(p.first+' '+p.last).trim(),...Object.fromEntries(FIELDS.map(([k,l])=>[l,p[k]]))};
+  $('#copylist').innerHTML=Object.entries(all).filter(([,v])=>v).map(([l,v])=>`<div class="copyrow"><span>${esc(l)}</span><input readonly value="${esc(v)}"><button class="btn" data-v="${esc(v)}">Copy</button></div>`).join('');
+  $$('#copylist button').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.v);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)}catch(e){b.previousElementSibling.select()}});
+}
+
+/* ---------- bookmarklet ---------- */
+function filler(P){
+  var rules=[
+   ['email',/e-?mail/i],['phone',/phone|mobile|tel\b|telephone/i],['linkedin',/linkedin/i],['github',/github/i],
+   ['first',/first.?name|fname|given.?name|forename/i],['last',/last.?name|lname|surname|family.?name/i],
+   ['zip',/zip|postal/i],['city',/\bcity\b|town/i],['state',/\bstate\b|province|region/i],
+   ['school',/school|university|college|institution/i],['degree',/degree|major|field.?of.?study/i],
+   ['company',/current.?(company|employer)|employer/i],['title',/current.?(job)?.?title/i],
+   ['address',/address|street/i],['website',/website|portfolio|personal.?site|url/i],
+   ['full',/^(full|legal|your|candidate)?.?name$|full.?name|your.?name/i]
+  ];
+  var skip=/hidden|file|password|submit|button|checkbox|radio|image|reset|search|date|number/;
+  function text(el){
+    var t=[el.name,el.id,el.placeholder,el.getAttribute('aria-label'),el.getAttribute('autocomplete'),el.getAttribute('data-qa')];
+    if(el.labels)for(var i=0;i<el.labels.length;i++)t.push(el.labels[i].innerText);
+    var lb=el.getAttribute('aria-labelledby');if(lb){var n=document.getElementById(lb);if(n)t.push(n.innerText)}
+    return t.filter(Boolean).join(' ').replace(/[_\-]+/g,' ');
+  }
+  function setVal(el,v){
+    var proto=el.tagName==='TEXTAREA'?HTMLTextAreaElement.prototype:HTMLInputElement.prototype;
+    var d=Object.getOwnPropertyDescriptor(proto,'value');
+    d&&d.set?d.set.call(el,v):el.value=v;
+    ['input','change','blur'].forEach(function(e){el.dispatchEvent(new Event(e,{bubbles:true}))});
+  }
+  var n=0,els=document.querySelectorAll('input,textarea');
+  for(var i=0;i<els.length;i++){
+    var el=els[i];
+    if(skip.test(el.type)||el.disabled||el.readOnly||el.value)continue;
+    var t=text(el);
+    for(var j=0;j<rules.length;j++){
+      if(rules[j][1].test(t)){
+        var k=rules[j][0],v=k==='full'?((P.first||'')+' '+(P.last||'')).trim():P[k];
+        if(v){setVal(el,v);n++}
+        break;
+      }
+    }
+  }
+  alert('JobHub filled '+n+' field'+(n===1?'':'s')+'. Review everything before you submit.');
+}
+function buildBookmarklet(){
+  const p=loadProfile();
+  const code='('+filler.toString()+')('+JSON.stringify(p)+')';
+  $('#bm').href='javascript:'+encodeURIComponent(code);
+}
+$('#bm').onclick=e=>{e.preventDefault();alert('Drag this button to your bookmarks bar instead of clicking it. Then click the bookmark on a job application page.')};
+
+/* ---------- search ---------- */
+function boardLinks(){
+  const q=encodeURIComponent($('#q').value||'software intern'),l=encodeURIComponent($('#loc').value||'North Carolina');
+  const L=[['Indeed',`https://www.indeed.com/jobs?q=${q}&l=${l}`],['LinkedIn',`https://www.linkedin.com/jobs/search/?keywords=${q}&location=${l}`],['Handshake','https://app.joinhandshake.com/stu/postings'],['Google Jobs',`https://www.google.com/search?q=${q}+jobs+${l}&ibp=htl;jobs`]];
+  $('#boards').innerHTML=L.map(([n,u])=>`<a class="btn" target="_blank" rel="noopener" href="${u}">${n} ↗</a>`).join('');
+}
+['q','loc'].forEach(id=>$('#'+id).addEventListener('input',boardLinks));boardLinks();
+
+const strip=h=>{const d=document.createElement('div');d.innerHTML=h||'';return d.textContent.replace(/\s+/g,' ').trim()};
+async function fromArbeitnow(){
+  const out=[];
+  for(let p=1;p<=3;p++){
+    const r=await fetch('https://www.arbeitnow.com/api/job-board-api?page='+p);
+    if(!r.ok)throw new Error('Arbeitnow '+r.status);
+    const j=await r.json();
+    (j.data||[]).forEach(x=>out.push({id:'an-'+x.slug,title:x.title,company:x.company_name,location:x.location+(x.remote?' (Remote)':''),url:x.url,type:(x.job_types||[]).join(', '),date:x.created_at?new Date(x.created_at*1000):null,text:strip(x.description),src:'Arbeitnow'}));
+  }
+  return out;
+}
+async function fromRemotive(q){
+  const r=await fetch('https://remotive.com/api/remote-jobs?search='+encodeURIComponent(q)+'&limit=50');
+  if(!r.ok)throw new Error('Remotive '+r.status);
+  const j=await r.json();
+  return (j.jobs||[]).map(x=>({id:'rm-'+x.id,title:x.title,company:x.company_name,location:(x.candidate_required_location||'Remote')+' (Remote)',url:x.url,type:(x.job_type||'').replace('_',' '),date:x.publication_date?new Date(x.publication_date):null,text:strip(x.description),src:'Remotive'}));
+}
+let found=[];
+function render(){
+  const tracked=store.get('jh_jobs',[]).map(j=>j.id);
+  $('#results').innerHTML=found.map((j,i)=>`
+   <div class="job">
+     <h3>${esc(j.title)}</h3>
+     <div class="co">${esc(j.company)}</div>
+     <div class="meta">${esc(j.location)}${j.type?' · '+esc(j.type):''}${j.date?' · '+j.date.toLocaleDateString():''} · <span class="chip">${j.src}</span></div>
+     <div class="btns" style="margin-top:0">
+       <a class="btn dark" target="_blank" rel="noopener" href="${esc(j.url)}">View &amp; apply ↗</a>
+       <button class="btn" data-i="${i}" ${tracked.includes(j.id)?'disabled':''}>${tracked.includes(j.id)?'Saved ✓':'Save'}</button>
+     </div>
+   </div>`).join('');
+  $$('#results button[data-i]').forEach(b=>b.onclick=()=>{const j=found[b.dataset.i];const list=store.get('jh_jobs',[]);list.unshift({id:j.id,title:j.title,company:j.company,url:j.url,status:'Saved',added:Date.now()});store.set('jh_jobs',list);render()});
+}
+function setStatus(t){const s=$('#status');s.textContent=t;s.classList.toggle('hidden',!t)}
+$('#go').onclick=async()=>{
+  const q=$('#q').value.trim(),loc=$('#loc').value.trim().toLowerCase(),src=$('#src').value;
+  setStatus('Searching…');$('#results').innerHTML='';
+  const jobs=[];const errs=[];
+  const tasks=[];
+  if(src==='all'||src==='arbeitnow')tasks.push(fromArbeitnow().then(r=>jobs.push(...r)).catch(e=>errs.push(e.message)));
+  if(src==='all'||src==='remotive')tasks.push(fromRemotive(q||'software').then(r=>jobs.push(...r)).catch(e=>errs.push(e.message)));
+  await Promise.all(tasks);
+  const words=q.toLowerCase().split(/[\s,]+/).filter(Boolean);
+  found=jobs.filter(j=>{
+    const hay=(j.title+' '+j.company+' '+j.text).toLowerCase();
+    return words.every(w=>hay.includes(w))&&(!loc||j.location.toLowerCase().includes(loc));
+  }).sort((a,b)=>(b.date||0)-(a.date||0));
+  let msg=found.length+' match'+(found.length===1?'':'es')+' from '+jobs.length+' listings checked.';
+  if(errs.length)msg+=' Could not reach: '+errs.join(', ')+'.';
+  if(!found.length)msg+=' Try fewer keywords or clear the location.';
+  setStatus(msg);render();
+};
+$('#clear').onclick=()=>{found=[];$('#results').innerHTML='';setStatus('')};
+
+/* ---------- tracker ---------- */
+const STATUSES=['Saved','Applied','Interview','Offer','Rejected'];
+function renderTracker(){
+  const list=store.get('jh_jobs',[]);
+  $('#tracked').innerHTML=list.length?list.map((j,i)=>`
+   <div class="job">
+     <h3>${esc(j.title)}</h3><div class="co">${esc(j.company)}</div>
+     <div class="meta">Added ${new Date(j.added).toLocaleDateString()}</div>
+     <div class="btns" style="margin-top:0">
+       ${j.url?`<a class="btn" target="_blank" rel="noopener" href="${esc(j.url)}">Open ↗</a>`:''}
+       <select class="st" data-i="${i}">${STATUSES.map(s=>`<option ${s===j.status?'selected':''}>${s}</option>`).join('')}</select>
+       <button class="btn" data-del="${i}">Remove</button>
+     </div>
+   </div>`).join(''):'<div class="panel"><p class="sub" style="margin:0">Nothing tracked yet. Save jobs from the search tab or add one above.</p></div>';
+  $$('#tracked select').forEach(s=>s.onchange=()=>{const l=store.get('jh_jobs',[]);l[s.dataset.i].status=s.value;store.set('jh_jobs',l)});
+  $$('#tracked button[data-del]').forEach(b=>b.onclick=()=>{const l=store.get('jh_jobs',[]);l.splice(b.dataset.del,1);store.set('jh_jobs',l);renderTracker()});
+}
+$('#m-add').onclick=()=>{
+  const t=$('#m-title').value.trim(),c=$('#m-co').value.trim(),u=$('#m-url').value.trim();
+  if(!t&&!c)return;
+  const l=store.get('jh_jobs',[]);l.unshift({id:'m-'+Date.now(),title:t||'(untitled)',company:c,url:/^https?:\/\//.test(u)?u:'',status:'Saved',added:Date.now()});
+  store.set('jh_jobs',l);['m-title','m-co','m-url'].forEach(id=>$('#'+id).value='');renderTracker();
+};
+
+renderProfile();
+</script>
+</body>
+</html>
